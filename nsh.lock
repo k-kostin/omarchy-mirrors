@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "packages": [
+    {
+      "name": "nsh-omarchy",
+      "version": "0.4.0",
+      "source": "crates.io",
+      "checksum": "sha256-db0ed2d35a27d9e5d7404bc586bb1da8ba0bd9d69238b4ad6e996a33a58cda94",
+      "dir": "nsh-omarchy/0.4.0",
+      "module": "nsh-omarchy"
+    }
+  ]
+}

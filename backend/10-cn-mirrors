@@ -1,0 +1,5 @@
+#!/bin/bash
+# Called after Omarchy restores the channel templates, before pacman runs.
+set -eu
+[[ ! -e "$HOME/.config/omarchy/cn-mirrors.disabled" ]] || exit 0
+exec "$HOME/.local/bin/cn-mirrors" refresh

@@ -1,0 +1,31 @@
+{
+  "name": "omarchy-mirrors",
+  "id": "io.github.k_kostin.OmarchyMirrors",
+  "version": "0.1.0",
+  "build": 1,
+  "dependencies": {
+    "nsh-omarchy": "^0.4.0"
+  },
+  "window": {
+    "title": "Omarchy Mirrors",
+    "defaultSize": {
+      "width": 480,
+      "height": 480
+    }
+  },
+  "capabilities": {
+    "homeDir": true,
+    "fs": {
+      "read": [
+        "/etc",
+        "${homeDir}/.config/omarchy"
+      ]
+    },
+    "process": {
+      "execute": [
+        "/usr/bin/sudo"
+      ],
+      "exit": true
+    }
+  }
+}
