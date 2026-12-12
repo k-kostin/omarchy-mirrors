@@ -5,6 +5,7 @@
 Python, Node.js, Rust и Go останутся прежними.
 
 ![Окно и терминал Omarchy Mirrors](interfaces.png)
+
 [Обычное окно](gui-preview.png) · [Ввод пароля](gui-password.png)
 
 ## Установка
