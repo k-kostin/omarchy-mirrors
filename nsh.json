@@ -1,8 +1,8 @@
 {
   "name": "omarchy-mirrors",
   "id": "io.github.k_kostin.OmarchyMirrors",
-  "version": "0.1.0",
-  "build": 1,
+  "version": "0.2.0",
+  "build": 2,
   "dependencies": {
     "nsh-omarchy": "^0.4.0"
   },
