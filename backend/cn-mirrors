@@ -36,27 +36,32 @@ case "$channel" in
   *) fail "Unsupported or inconsistent channel: $channel" ;;
 esac
 
+case "$(uname -m)" in
+  x86_64) layout='$repo/os/$arch' ;;
+  aarch64) host=arm-$host; layout='$arch/$repo' ;;
+  *) fail "Unsupported architecture" ;;
+esac
+
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
-# Validate both templates before writing either. Replace only managed Server
-# directives, including stale CN entries left over from a channel change.
+# Accept only the official single server or CN + matching ORG fallback.
 render() {
   awk -v kind="$1" -v expected="$2" -v mode="$mode" '
-    /^[[:space:]]*\[/ { repo = ($1 == "[omarchy]") }
-    (kind == "list" || repo) && /^[[:space:]]*Server[[:space:]]*=/ {
+    BEGIN { cn = expected; sub(/\.org\//, ".cn/", cn) }
+    /^[[:space:]]*(#|$)/ { print; next }
+    /^[[:space:]]*\[/ {
+      if (kind == "list") exit 1
+      repo = ($1 == "[omarchy]")
+      if (repo && sections++) exit 1
+    }
+    kind == "list" || (repo && $1 != "[omarchy]") {
       url = $0
-      sub(/^[[:space:]]*Server[[:space:]]*=[[:space:]]*/, "", url)
-      sub(/[[:space:]].*$/, "", url)
-      if (kind == "list" && url ~ /^https:\/\/(stable-mirror|rc-mirror|mirror)\.omarchy\.cn\/\$repo\/os\/\$arch$/) next
-      if (kind == "conf" && url ~ /^https:\/\/pkgs\.omarchy\.cn\/(stable|rc|edge)\/\$arch$/) next
-      if (!seen++) {
-        if (url != expected) exit 1
-        if (mode != "org") {
-          sub(/\.org\//, ".cn/", url)
-          print "Server = " url
-        }
-      }
+      if (!sub(/^[[:space:]]*Server[[:space:]]*=[[:space:]]*/, "", url)) exit 1
+      sub(/[[:space:]]+$/, "", url)
+      if (url == cn && !seen && !china++) next
+      if (url != expected || seen++) exit 1
+      if (mode != "org") print "Server = " cn
     }
     { print }
     END { if (!seen) exit 1 }
@@ -64,7 +69,7 @@ render() {
 }
 
 render conf "https://pkgs.omarchy.org/$channel/\$arch" "$conf"
-render list "https://$host.omarchy.org/\$repo/os/\$arch" "$list"
+render list "https://$host.omarchy.org/$layout" "$list"
 
 if ! cmp -s "$work/conf" "$conf" || ! cmp -s "$work/list" "$list"; then
   stamp=$(date +%Y%m%d-%H%M%S-%N)

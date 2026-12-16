@@ -61,3 +61,26 @@ nsh test --target tui
 ```
 
 Тесты экранов ожидают установленный хук и согласованные настройки pacman.
+
+## Linux ARM64
+
+В v0.1.0 опубликована только сборка x86_64. На Omarchy aarch64, включая
+шаблоны aarch64-apple, используй локальный архив из этой ветки и SHA-256
+от его автора. Для установки готового архива NSH и Rust не нужны.
+
+```bash
+./install.sh omarchy-mirrors-linux-aarch64.tar.gz "$SHA256"
+```
+
+В ARM-зеркалах перед именем хоста стоит `arm-`, а путь имеет вид
+`$arch/$repo`. Например, для rc это `https://arm-rc-mirror.omarchy.cn/$arch/$repo`.
+Для edge используется `arm-mirror`, для stable — `arm-stable-mirror`.
+На x86_64 сохраняется `$repo/os/$arch`. Для пакетов Omarchy на обеих
+архитектурах используется `pkgs.omarchy.cn/<канал>/$arch` с резервным .org.
+Скрипт сверяет серверы с `uname -m` и каналом. Дополнительные директивы
+в mirrorlist или секции [omarchy] требуют ручной проверки.
+
+Для нативной сборки запусти `./package.sh` на целевой архитектуре.
+Архив и его контрольная сумма появятся соответственно в `.nsh/dist/`
+и выводе команды. Для тестов с шаблонами из репозитория Omarchy укажи
+`OMARCHY_DEFAULTS=/путь/к/omarchy/default ./test-backend.sh`.
