@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-version=v0.1.0
+version=v0.2.0
 die() { echo "$*" >&2; exit 1; }
 (( EUID != 0 )) || die "Запусти установку без sudo."
 arch=$(uname -m)
 [[ $(uname -s) == Linux ]] && command -v omarchy-version-channel >/dev/null ||
   die "Нужна Omarchy."
 case "$arch" in
-  x86_64) machine=62; sha256=b3763617655452655c86464c6861e801cc7fb03de0da0f98c4e79b94620666df ;;
-  aarch64) machine=183; sha256="" ;; # Set with the first joint release.
+  x86_64) machine=62; sha256=8e7bc91deb1c27ef8b83c8fce7fb71046ace4601f449e4f0ba23735b8b3bcfd0 ;;
+  aarch64) machine=183; sha256=1b17441e8850363c7e58eda32a5056d08f5db25bd8486bf6c50524fc01a5d76c ;;
   *) die "Неподдерживаемая архитектура: $arch" ;;
 esac
 archive=omarchy-mirrors-linux-$arch.tar.gz
@@ -19,7 +19,6 @@ if [[ $# == 2 && $2 =~ ^[0-9a-f]{64}$ ]]; then
 elif (( $# > 1 )); then
   die "install.sh [архив [SHA-256]]"
 fi
-[[ -n $sha256 ]] || die "Для ARM64 нужен локальный архив и его SHA-256."
 
 bin=$HOME/.local/bin
 share=$HOME/.local/share

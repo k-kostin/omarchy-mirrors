@@ -10,13 +10,14 @@ Python, Node.js, Rust и Go останутся прежними.
 
 ## Установка
 
-Для **Omarchy на x86_64**. Выполни в терминале без sudo:
+Поддерживаются **Linux x86_64 и ARM64 (aarch64)**. В Try Omarchy на Apple Silicon
+запускай команду в терминале гостевой Omarchy. Установка и обновление выполняются без sudo.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/k-kostin/omarchy-mirrors/main/install.sh | bash
 ```
 
-[Установщик](install.sh) скачивает готовую сборку, сверяет SHA-256 и добавляет
+[Установщик](install.sh) сам определяет архитектуру, скачивает сборку, сверяет SHA-256 и добавляет
 приложение в меню. NSH и Rust устанавливать не нужно. Для обновления повтори
 команду. Установка не меняет серверы pacman.
 
@@ -62,15 +63,10 @@ nsh test --target tui
 
 Тесты экранов ожидают установленный хук и согласованные настройки pacman.
 
-## Linux ARM64
+## Архитектуры и сборка
 
-В v0.1.0 опубликована только сборка x86_64. На Omarchy aarch64, включая
-шаблоны aarch64-apple, используй локальный архив из этой ветки и SHA-256
-от его автора. Для установки готового архива NSH и Rust не нужны.
-
-```bash
-./install.sh omarchy-mirrors-linux-aarch64.tar.gz "$SHA256"
-```
+Готовые архивы и файл `SHA256SUMS` доступны в [релизах](https://github.com/k-kostin/omarchy-mirrors/releases/latest).
+ARM64 проверена в Try Omarchy на канале rc. Вариант `aarch64-apple` проверен на копиях конфигов.
 
 В ARM-зеркалах перед именем хоста стоит `arm-`, а путь имеет вид
 `$arch/$repo`. Например, для rc это `https://arm-rc-mirror.omarchy.cn/$arch/$repo`.
