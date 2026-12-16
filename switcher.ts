@@ -1,3 +1,4 @@
+import os from "os";
 import fs from "fs/promises";
 import { effect, keymap, signal } from "nsh";
 import process from "process";
@@ -11,7 +12,7 @@ async function readStatus() {
     fs.exists(HOOK),
     fs.exists(HOOK_FLAG),
   ]);
-  return { ...inspect(conf, list), installed, enabled: installed && !disabled };
+  return { ...inspect(conf, list, os.arch()), installed, enabled: installed && !disabled };
 }
 
 const quit = () => process.exit(0);

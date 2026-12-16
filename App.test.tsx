@@ -11,7 +11,13 @@ for (const [channel, host] of [["stable", "stable-mirror"], ["rc", "rc-mirror"],
     const header = "[other]\n" + cn + "[omarchy]\n# " + cn;
     expect(inspect(header + org, "# " + first + list).active).toBe("org");
     expect(inspect(header + cn + org, first + list).active).toBe("cn");
-    expect(inspect(header + org + cn, list + first).active).toBe("org");
+    expect(inspect(header + org + cn, list + first).active).toBe(null);
+    const arm = list.replace(host, "arm-" + host).replace("$repo/os/$arch", "$arch/$repo");
+    expect(inspect(header + org, arm).active).toBe("org");
+    expect(inspect(header + org, arm, "x86_64").active).toBe(null);
+    expect(inspect(header + org, list, "aarch64").active).toBe(null);
+    expect(inspect(header + cn + org, arm.replace(".org", ".cn") + arm).active).toBe("cn");
+    expect(inspect(header + org, list.replace(host, "arm-" + host)).active).toBe(null);
     expect(inspect(header + cn + org, list).active).toBe(null);
     expect(inspect(header + cn, first).active).toBe(null);
     expect(inspect(header + org, list.replace(host, "foreign")).active).toBe(null);
